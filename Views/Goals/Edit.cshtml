@@ -1,0 +1,111 @@
+@model Goal
+@{
+    ViewData["Title"] = "Edit Goal";
+}
+
+
+<div style="
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 24px;
+        background: #fafafa;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        border: 1px solid #ddd;
+    ">
+
+    <h2 style="margin-top: 0; font-size: 26px; color: #333;">Edit Goal</h2>
+    <p style="color: #666; margin-bottom: 25px;">
+        Update your goal details below and save your changes.
+    </p>
+
+    <Form asp-action="EditConfirm" asp-controller="Goals" method="Post">
+
+        @* @Html.AntiForgeryToken() *@
+        @* <div asp-validation-summary="All"></div> *@
+
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="VisitorId" />
+        <input type="hidden" asp-for="AchieverId" />
+
+
+        <!-- Title -->
+        <div style="margin-bottom: 20px;">
+            <label for="Title" style="font-weight: bold; color: #444;">Title</label>
+            <input type="text" asp-for="Title" style="
+                        margin-top: 6px;
+                        width: 100%;
+                        padding: 10px 14px;
+                        border-radius: 8px;
+                        border: 1px solid #ccc;
+                        font-size: 15px;
+                        background: white;
+                    " />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <!-- Description -->
+        <div style="margin-bottom: 20px;">
+            <label for="Description" style="font-weight: bold; color: #444;">Description</label>
+            <textarea asp-for="Description" rows="4" style="
+                            margin-top: 6px;
+                            width: 100%;
+                            padding: 10px 14px;
+                            border-radius: 8px;
+                            border: 1px solid #ccc;
+                            font-size: 15px;
+                            background: white;
+                        "></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <!-- Continuous Goal Checkbox -->
+        <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" asp-for="isContinuous" style="transform: scale(1.2);" />
+
+            <label asp-for="isContinuous" style="color: #444;">
+                This goal repeats continuously
+            </label>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div style="display: flex; gap: 15px; margin-top: 30px;">
+
+            <!-- Save button -->
+            <button type="submit" style="
+                        padding: 10px 20px;
+                        background: #007bff;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        font-size: 15px;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+                        transition: 0.2s;
+                    " onmouseover="this.style.background='#0056b3'" onmouseout="this.style.background='#007bff'">
+                Save Changes
+            </button>
+
+            <!-- Back button -->
+            <a asp-action="Index" asp-controller="Goals" style="
+                        padding: 10px 20px;
+                        background: #6b7280;
+                        color: white;
+                        text-decoration: none;
+                        border-radius: 8px;
+                        font-size: 15px;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+                        transition: 0.2s;
+                    " onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='#6b7280'">
+                Cancel
+            </a>
+
+        </div>
+
+    </Form>
+
+    <div>
+
+@section Scripts {
+            <partial name="_ValidationScriptsPartial" /> @*We here call the _validationScriptsPartial that has the validation scripts *@
+}

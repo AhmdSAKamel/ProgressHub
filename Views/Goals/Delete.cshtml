@@ -1,0 +1,117 @@
+@model Goal
+@{
+    ViewData["Title"] = "Delete a goal";
+}
+
+<div style="
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 24px;
+        background: #fafafa;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        border: 1px solid #ddd;
+    ">
+
+    <h2 style="margin-top: 0; font-size: 26px; color: #333;">Delete Goal</h2>
+    <p style="color: #666; margin-bottom: 25px;">
+        You’re about to permanently delete this goal. Review its details first.
+    </p>
+
+    <!-- Goal Title -->
+    <div style="margin-bottom: 20px;">
+        <label style="font-weight: bold; color: #444;">Title</label>
+        <div style="
+                margin-top: 4px;
+                background: white;
+                padding: 10px 14px;
+                border-radius: 8px;
+                border: 1px solid #e0e0e0;
+            ">
+            @Model.Title
+        </div>
+    </div>
+
+    <!-- Description -->
+    <div style="margin-bottom: 20px;">
+        <label style="font-weight: bold; color: #444;">Description</label>
+        <div style="
+                margin-top: 4px;
+                background: white;
+                padding: 10px 14px;
+                border-radius: 8px;
+                border: 1px solid #e0e0e0;
+            ">
+            @Model.Description
+        </div>
+    </div>
+
+    <!-- Achieved -->
+    <div style="margin-bottom: 20px;">
+        <label style="font-weight: bold; color: #444;">Status</label>
+        <div style="margin-top: 8px;">
+            <span style="
+                    padding: 6px 12px;
+                    border-radius: 20px;
+                    font-size: 14px;
+                    color: white;
+                    background: @(Model.hasAchieved ? "#16a34a" : "#f59e0b");
+                ">
+                @(Model.hasAchieved ? "Completed" : "In Progress")
+            </span>
+        </div>
+    </div>
+
+    <!-- Continuous -->
+    <div style="margin-bottom: 20px;">
+        <label style="font-weight: bold; color: #444;">Continuous Goal</label>
+        <div style="margin-top: 8px;">
+            <span style="
+                    padding: 6px 12px;
+                    border-radius: 20px;
+                    font-size: 14px;
+                    background: #e5e7eb;
+                    color: #333;
+                ">
+                @(Model.isContinuous ? "Yes — this is a repeated ongoing goal" : "No")
+            </span>
+        </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div style="display: flex; gap: 15px; margin-top: 30px;">
+
+        <!-- Delete button -->
+        <form asp-action="Delete" asp-route-goalId="@Model.Id" method="post">
+            <button type="submit" style="
+                        padding: 10px 20px;
+                        background: #dc2626;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        font-size: 15px;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+                        transition: 0.2s;
+                    " onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
+                Delete
+            </button>
+        </form>
+
+        <!-- Back button -->
+        <a asp-action="Index" asp-controller="Goals" style="
+                    padding: 10px 20px;
+                    background: #6b7280;
+                    color: white;
+                    text-decoration: none;
+                    border-radius: 8px;
+                    font-size: 15px;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+                    transition: 0.2s;
+                " onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='#6b7280'">
+            Back
+        </a>
+
+    </div>
+
+</div>
